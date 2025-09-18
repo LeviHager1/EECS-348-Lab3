@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CSS Update</title></head>
+<body>
+  <h1>CSS Font Control</h1>
+  <p id="mypara" style="padding:10px; border:2px solid #000;">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  </p>
+
+  <label>R: <input id="r" type="number" min="0" max="255" value="0"></label>
+  <label>G: <input id="g" type="number" min="0" max="255" value="0"></label>
+  <label>B: <input id="b" type="number" min="0" max="255" value="0"></label>
+  <label>Border width (px): <input id="bw" type="number" min="0" max="50" value="2"></label>
+  <label>Width (px): <input id="w" type="number" min="50" max="1200" value="auto"></label>
+  <button id="apply">Apply</button>
+
+  <script>
+    document.getElementById('apply').addEventListener('click', function(){
+      const r = document.getElementById('r').value || 0;
+      const g = document.getElementById('g').value || 0;
+      const b = document.getElementById('b').value || 0;
+      const bw = document.getElementById('bw').value || 0;
+      const w = document.getElementById('w').value;
+      const color = `rgb(${r},${g},${b})`;
+      const p = document.getElementById('mypara');
+      p.style.color = color;
+      p.style.border = `${bw}px solid ${color}`;
+      if (w === 'auto' || w === '') p.style.width = 'auto'; else p.style.width = `${w}px`;
+    });
+  </script>
+</body>
+</html>

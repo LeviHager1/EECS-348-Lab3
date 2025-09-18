@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Password Verify</title></head>
+<body>
+  <h1>Password Verification</h1>
+  <form id="pwForm">
+    <label>Password: <input id="pw1" type="password"></label><br>
+    <label>Repeat: <input id="pw2" type="password"></label><br>
+    <button type="submit">Check</button>
+  </form>
+
+  <script>
+    document.getElementById('pwForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const a = document.getElementById('pw1').value;
+      const b = document.getElementById('pw2').value;
+      if(a.length < 8){
+        alert('Password must be at least 8 characters long.');
+        return;
+      }
+      if(a !== b){
+        alert('Passwords do not match.');
+        return;
+      }
+      alert('Passwords match! Good to go.');
+    });
+  </script>
+</body>
+</html>
